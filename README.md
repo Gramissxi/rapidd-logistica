@@ -19,7 +19,7 @@ La clave queda del lado del servidor. Las consultas se envían a Geoapify. Confi
 - HTML, CSS, JavaScript y servidor local Python sin dependencias externas. Geoapify es el proveedor integrado para evaluar porque reúne autocompletado y cálculo de rutas en una misma cuenta. Su plan gratuito tiene cuotas y condiciones de atribución.
 - El autocompletado busca desde tres caracteres, incluso sin altura, y distingue distrito o localidad. Al elegir una calle se completa el distrito y se pide agregar la numeración. Para cotizar se debe seleccionar el domicilio con altura devuelto por el proveedor. La búsqueda se limita a Provincia de Buenos Aires y CABA. Si el autocompletado no encuentra la altura, consultamos también el buscador de direcciones completas de Geoapify. La coincidencia refleja la base cartográfica y la cobertura disponible.
 - La tarifa usa los kilómetros por ruta cuando hay una clave configurada. Los precios y plazos siguen siendo de prueba y se editan en `config.js`.
-- Se mantiene la fecha de retiro opcional. Hasta configurar el WhatsApp, cada botón muestra una vista previa del mensaje.
+- Se mantiene la fecha de retiro opcional. Si una dirección no aparece o falla el cálculo de ruta, la consulta por WhatsApp incluye las direcciones ingresadas. Hasta configurar el número comercial, cada botón muestra una vista previa del mensaje.
 
 ## Pendientes
 

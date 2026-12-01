@@ -4,6 +4,7 @@ const options = get("options");
 const date = get("date");
 const quoteStatus = get("quote-status");
 const calculate = get("calculate");
+const manualQuote = get("manual-quote");
 const currency = new Intl.NumberFormat("es-AR", {
   style: "currency", currency: "ARS", maximumFractionDigits: 0,
 });
@@ -24,9 +25,12 @@ function addressField(id) {
   let lookup;
   let timer;
   let showSuggestions = false;
+  let needsHelp = false;
 
   input.addEventListener("input", () => {
     selected = undefined;
+    needsHelp = false;
+    updateManualQuote();
     list.hidden = true;
     list.replaceChildren();
     showSuggestions = true;
@@ -83,13 +87,18 @@ function addressField(id) {
           list.append(item);
         }
         list.hidden = !showSuggestions || !addresses.length;
+        needsHelp = !addresses.length;
+        updateManualQuote();
         feedback.textContent = addresses.length
           ? "Elegí una calle o una dirección con altura."
           : demo
             ? "El modo de prueba solo busca ejemplos. Probá «zelarra» o «rafael obligado»."
             : "Sin coincidencias. Escribí calle y altura, seguidas de una coma y la localidad.";
       } catch (error) {
-        if (!signal.aborted) feedback.textContent = error.message;
+        if (signal.aborted) return;
+        feedback.textContent = error.message;
+        needsHelp = true;
+        updateManualQuote();
       }
     }, 400);
   });
@@ -110,11 +119,15 @@ function addressField(id) {
     list.hidden = true;
   });
 
-  return { input, selected: () => selected };
+  return { input, selected: () => selected, needsHelp: () => needsHelp };
 }
 
 const origin = addressField("origin");
 const destination = addressField("destination");
+
+function updateManualQuote(show = false) {
+  manualQuote.hidden = !(show || origin.needsHelp() || destination.needsHelp());
+}
 
 api("mode", {}).then(({ demo }) => {
   if (demo) {
@@ -143,6 +156,7 @@ get("quote").addEventListener("submit", async (event) => {
   const to = destination.selected();
   if (!from || !to) {
     quoteStatus.textContent = "Elegí una sugerencia con calle y altura para cada dirección.";
+    updateManualQuote(true);
     (from ? destination : origin).input.focus();
     return;
   }
@@ -152,6 +166,7 @@ get("quote").addEventListener("submit", async (event) => {
     return;
   }
 
+  updateManualQuote();
   calculate.disabled = true;
   quoteStatus.textContent = "Calculando el recorrido…";
   result.hidden = true;
@@ -164,7 +179,10 @@ get("quote").addEventListener("submit", async (event) => {
       destination: `${to.lat},${to.lon}`,
     }, signal);
   } catch (error) {
-    if (!signal.aborted) quoteStatus.textContent = error.message;
+    if (!signal.aborted) {
+      quoteStatus.textContent = error.message;
+      updateManualQuote(true);
+    }
     return;
   } finally {
     if (!signal.aborted) calculate.disabled = false;
@@ -209,6 +227,15 @@ get("quote").addEventListener("submit", async (event) => {
     options.append(item);
   }
   result.hidden = false;
+});
+
+get("manual-contact").addEventListener("click", () => {
+  const message = ["Hola, Rapidd. Quiero pedir una cotización de envío."];
+  for (const [label, field] of [["Retiro", origin], ["Entrega", destination]]) {
+    const address = field.input.value.trim();
+    if (address) message.push(`${label}: ${address}`);
+  }
+  contact(message.join("\n"));
 });
 
 get("contact").addEventListener("click", () => contact("Hola, Rapidd. Quiero consultar por sus servicios de entrega."));
