@@ -5,7 +5,7 @@ import re
 import unicodedata
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-from urllib.error import URLError
+from urllib.error import HTTPError, URLError
 from urllib.parse import parse_qs, urlencode, urlsplit
 from urllib.request import urlopen
 
@@ -88,8 +88,14 @@ def addresses(query):
              else word in normalize(option["label"])) for word in words
         )]
 
-    data = geoapify("geocode/autocomplete", text=query, filter="countrycode:ar",
-                    lang="es", format="json", limit=15)
+    params = {"text": query, "filter": "countrycode:ar", "lang": "es", "format": "json", "limit": 15}
+    options = address_options(geoapify("geocode/autocomplete", **params), number)
+    if number and not options:
+        options = address_options(geoapify("geocode/search", **params), number)
+    return options
+
+
+def address_options(data, number):
     options = {}
     for item in data.get("results", []):
         street = item.get("street") or (item.get("name") if item.get("result_type") == "street" else None)
@@ -152,13 +158,20 @@ class Handler(SimpleHTTPRequestHandler):
                 if len(query) > 160:
                     self.send_json({"error": "La dirección es demasiado larga."}, 400)
                     return
-                self.send_json({"addresses": addresses(query)})
+                self.send_json({"addresses": addresses(query), "demo": demo})
             elif url.path == "/api/route":
                 self.send_json({"km": route(params), "demo": demo})
             else:
                 self.send_json({"error": "Página inexistente."}, 404)
         except (ValueError, KeyError, IndexError):
             self.send_json({"error": "No pudimos encontrar un recorrido válido para esos puntos."}, 422)
+        except HTTPError as error:
+            message = {
+                401: "Geoapify rechazó la clave configurada.",
+                403: "Geoapify rechazó la clave o sus permisos.",
+                429: "Geoapify alcanzó su límite de consultas. Probá más tarde.",
+            }.get(error.code, "El servicio de direcciones o rutas no está disponible.")
+            self.send_json({"error": message}, 502)
         except (URLError, TimeoutError):
             self.send_json({"error": "El servicio de direcciones o rutas no está disponible. Probá de nuevo."}, 502)
 

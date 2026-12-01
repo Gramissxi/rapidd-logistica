@@ -23,10 +23,13 @@ function addressField(id) {
   let selected;
   let lookup;
   let timer;
+  let showSuggestions = false;
 
   input.addEventListener("input", () => {
     selected = undefined;
     list.hidden = true;
+    list.replaceChildren();
+    showSuggestions = true;
     clearTimeout(timer);
     lookup?.abort();
     activeRoute?.abort();
@@ -44,7 +47,7 @@ function addressField(id) {
     const { signal } = lookup;
     timer = setTimeout(async () => {
       try {
-        const { addresses } = await api("addresses", { q: query }, signal);
+        const { addresses, demo } = await api("addresses", { q: query }, signal);
         if (signal.aborted) return;
         list.replaceChildren();
         for (const address of addresses) {
@@ -63,6 +66,7 @@ function addressField(id) {
             if (address.kind === "street") {
               const street = address.street + " ";
               input.value = street + ", " + address.area;
+              list.replaceChildren();
               list.hidden = true;
               feedback.textContent = "Agregá la altura antes de la coma.";
               input.focus();
@@ -78,27 +82,32 @@ function addressField(id) {
           item.append(button);
           list.append(item);
         }
-        list.hidden = !addresses.length;
+        list.hidden = !showSuggestions || !addresses.length;
         feedback.textContent = addresses.length
           ? "Elegí una calle o una dirección con altura."
-          : "No encontramos coincidencias. Revisá lo que escribiste o agregá la localidad.";
+          : demo
+            ? "El modo de prueba solo busca ejemplos. Probá «zelarra» o «rafael obligado»."
+            : "Sin coincidencias. Escribí calle y altura, seguidas de una coma y la localidad.";
       } catch (error) {
-        if (!signal.aborted) feedback.textContent = "No pudimos buscar la dirección. Intentá de nuevo.";
+        if (!signal.aborted) feedback.textContent = error.message;
       }
     }, 400);
   });
 
+  input.addEventListener("focus", () => {
+    showSuggestions = true;
+    list.hidden = Boolean(selected) || !list.children.length;
+  });
   input.parentElement.addEventListener("focusout", (event) => {
     if (input.parentElement.contains(event.relatedTarget)) return;
+    showSuggestions = false;
     list.hidden = true;
-    clearTimeout(timer);
-    lookup?.abort();
-    if (feedback.textContent === "Buscando direcciones…") feedback.textContent = "";
   });
   input.parentElement.addEventListener("keydown", (event) => {
     if (event.key !== "Escape" || list.hidden) return;
-    list.hidden = true;
     input.focus();
+    showSuggestions = false;
+    list.hidden = true;
   });
 
   return { input, selected: () => selected };
