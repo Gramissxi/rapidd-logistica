@@ -8,7 +8,129 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
+<style>
+:root {
+  color-scheme: light;
+  --ink: #0b1f3a;
+  --blue: #0b1f3a;
+  --accent: #f97316;
+  --muted: #475569;
+  --line: #e2e8f0;
+  --light: #f8fafc;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--light); color: var(--ink); font: 1rem/1.55 Inter, system-ui, sans-serif; }
+a { color: inherit; }
+button, input, textarea { font: inherit; }
+button {
+  cursor: pointer;
+  border: 1px solid transparent;
+  border-radius: .65rem;
+  padding: .65rem 1rem;
+  background: var(--blue);
+  color: #fff;
+  font-weight: 700;
+}
+button:hover { background: #18465b; }
+button:disabled { cursor: wait; opacity: .7; }
+:focus-visible { outline: 3px solid #28758a; outline-offset: 3px; }
+[hidden] { display: none !important; }
+.content { width: min(960px, calc(100% - 3rem)); margin-inline: auto; }
+.wrap { width: min(1140px, calc(100% - 3rem)); margin-inline: auto; }
+
+header { background: #fff; border-bottom: 1px solid var(--line); }
+nav { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: .75rem; }
+.brand { display: flex; align-items: center; gap: .65rem; text-decoration: none; }
+.brand-logo { width: 2.25rem; height: 2.25rem; border: 1px solid var(--line); border-radius: .55rem; background: var(--light); }
+.brand-name { font-size: 1.3rem; font-weight: 800; letter-spacing: -.04em; }
+.brand-name span { font-size: .9rem; letter-spacing: normal; font-weight: 600; }
+#contact { padding: .5rem .85rem; background: transparent; border-color: #a8b6bf; color: var(--ink); }
+#contact:hover { background: var(--light); }
+
+.hero { padding-block: clamp(2.75rem, 6vw, 4.75rem) 1.5rem; }
+h1, h2, h3, p { margin: 0 0 .75rem; }
+h1 { font-size: clamp(2.3rem, 5.4vw, 4.3rem); line-height: 1.08; letter-spacing: -.055em; font-weight: 800; margin-block: .9rem 1rem; }
+h1 span { color: var(--accent); }
+h2 { font-size: clamp(1.5rem, 3vw, 1.9rem); line-height: 1.18; letter-spacing: -.035em; }
+.intro { text-align: center; margin-bottom: clamp(1.75rem, 4vw, 2.75rem); }
+.intro p { max-width: 56ch; margin-inline: auto; color: var(--muted); }
+.intro .coverage { display: inline-block; padding: .4rem .85rem; margin-bottom: 0; border-radius: 999px; background: #eff6ff; color: #1d4ed8; font-size: .875rem; font-weight: 600; }
+
+.quote { padding: 32px; border-radius: 16px; border: 1px solid var(--line); background: #fff; box-shadow: 0 8px 28px #0b1f3a0a; }
+.quote-fields { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; gap: .35rem 16px; align-items: end; }
+.quote-field { display: contents; }
+.quote-field label, .quote-field .address-field, .quote-field p { grid-column: var(--column); }
+.quote-field label { grid-row: 1; margin-bottom: 0; }
+.quote-field .address-field, #calculate { grid-row: 2; }
+.quote-field p { grid-row: 3; align-self: start; }
+.quote-field:first-child { --column: 1; }
+.quote-field:nth-child(2) { --column: 2; }
+.small { font-size: .875rem; color: var(--muted); }
+label { display: block; font-weight: 700; margin: 1rem 0 .35rem; }
+input, textarea { width: 100%; padding: .6rem .75rem; border: 1px solid #aab8c2; border-radius: .65rem; background: #fff; color: var(--ink); }
+input { min-height: 48px; }
+input:focus, textarea:focus { border-color: #28758a; outline-offset: 1px; }
+#calculate { grid-column: 3; min-height: 48px; padding-inline: 28px; background: var(--accent); color: #fff; font-weight: 800; }
+#calculate:hover:not(:disabled) { background: #ea580c; }
+#quote-status { margin-top: .6rem; }
+#quote-status:empty, .address-field + p:empty { display: none; }
+#manual-quote { margin-top: .75rem; }
+
+.address-field { position: relative; }
+.address-field + p { margin: .3rem 0 .75rem; }
+.suggestions {
+  position: absolute;
+  inset: calc(100% + .25rem) 0 auto;
+  z-index: 2;
+  list-style: none;
+  margin: 0;
+  padding: .25rem 0;
+  max-height: 16rem;
+  overflow: auto;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: .65rem;
+  box-shadow: 0 8px 20px #0b1f3a25;
+}
+.suggestions li + li { border-top: 1px solid var(--line); }
+.suggestions button { display: block; width: 100%; text-align: left; background: #fff; color: var(--ink); padding: .45rem .75rem; border-radius: 0; font-size: .95rem; font-weight: 600; }
+.suggestions button:hover, .suggestions button:focus-visible { background: #eef4f3; }
+.suggestions button:focus-visible { outline-offset: -3px; }
+.suggestion-area { display: block; color: var(--muted); font-size: .8rem; font-weight: 400; }
+
+.result { margin-top: 1.25rem; border-top: 1px solid var(--line); padding-top: 1rem; }
+.option { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: .75rem; border: 1px solid var(--line); border-radius: .75rem; padding: .8rem; margin: .65rem 0; }
+.option h3, .option p { margin: 0; }
+.price { font-weight: 800; font-size: 1.35rem; }
+
+.business-band { padding-block: 0 clamp(2rem, 5vw, 3.5rem); }
+.business-card { display: flex; align-items: center; justify-content: space-between; gap: 1rem 2rem; border-radius: 16px; padding: clamp(1.25rem, 3vw, 2rem); background: var(--blue); color: #fff; }
+.business-card h2 { font-size: clamp(1.3rem, 2.5vw, 1.65rem); margin-bottom: .4rem; }
+.business-card p { color: #e2e8f0; margin: 0; max-width: 53ch; }
+.business-card button { background: #fff; color: var(--ink); }
+.business-card button:hover { background: var(--light); }
+.business-card button:focus-visible { outline-color: #93c5fd; }
+footer { padding: 1rem 0; background: #fff; border-top: 1px solid var(--line); }
+dialog { width: min(32rem, calc(100% - 2rem)); border: 0; border-radius: 1rem; padding: 1.25rem; color: var(--ink); }
+dialog::backdrop { background: #0b1f3aad; }
+dialog textarea { min-height: 8rem; margin-bottom: 1rem; }
+
+@media (max-width: 767px) {
+  .wrap, .content { width: calc(100% - 2rem); }
+  .quote { padding: clamp(1rem, 5vw, 2rem); }
+  .quote-fields { grid-template-columns: minmax(0, 1fr); gap: .75rem; }
+  .quote-field { display: block; }
+  .quote-field label { margin: 0 0 .35rem; }
+  #calculate { grid-column: auto; grid-row: auto; width: 100%; }
+  .business-card { flex-direction: column; align-items: flex-start; }
+}
+@media (max-width: 430px) {
+  .brand { gap: .4rem; }
+  .brand-logo { width: 1.65rem; height: 1.65rem; }
+  .option { grid-template-columns: 1fr; }
+}
+</style>
 <script defer src="config.js"></script>
 <script defer src="app.js"></script>
 </head>
@@ -16,7 +138,7 @@
 <header><nav class="wrap" aria-label="Principal"><a class="brand" href="./"><span class="brand-logo" aria-hidden="true"></span><span class="brand-name">Rapidd <span>Logística</span></span></a><button type="button" id="contact">Contactanos</button></nav></header>
 <main>
 <section class="hero">
-<div class="wrap grid">
+<div class="content">
 <div class="intro">
 <p class="coverage">Provincia de Buenos Aires y CABA · Cobertura de prueba</p>
 <h1>Retiramos y entregamos <span>tu paquete.</span></h1>
@@ -27,19 +149,25 @@
 <p class="small">Las tarifas y los plazos son de prueba. Empezá a escribir la calle y elegí una sugerencia. Para cotizar, confirmá la calle y la altura.</p>
 <p id="demo-note" class="small" hidden>Modo de prueba: solo hay direcciones de ejemplo. Para buscar domicilios reales, configurá Geoapify según el README.</p>
 <form id="quote">
+<div class="quote-fields">
+<div class="quote-field">
 <label for="origin">¿Dónde retiramos el paquete?</label>
 <div class="address-field">
 <input id="origin" required autocomplete="off" maxlength="160" placeholder="Ej. San Martín 500" aria-describedby="origin-status">
 <ul id="origin-suggestions" class="suggestions" aria-label="Sugerencias de dirección" hidden></ul>
 </div>
 <p id="origin-status" class="small" role="status"></p>
+</div>
+<div class="quote-field">
 <label for="destination">¿Dónde lo entregamos?</label>
 <div class="address-field">
 <input id="destination" required autocomplete="off" maxlength="160" placeholder="Ej. Rivadavia 6300" aria-describedby="destination-status">
 <ul id="destination-suggestions" class="suggestions" aria-label="Sugerencias de dirección" hidden></ul>
 </div>
 <p id="destination-status" class="small" role="status"></p>
+</div>
 <button id="calculate">Ver precios</button>
+</div>
 <p id="quote-status" class="small" role="status"></p>
 <div id="manual-quote" hidden>
 <p class="small">Podés pedir una cotización por WhatsApp con las direcciones que ingresaste.</p>
@@ -57,10 +185,10 @@
 </div>
 </section>
 <section class="business-band" aria-labelledby="business-title">
-<div class="wrap"><div class="business-card">
+<div class="content business-card">
 <div><h2 id="business-title">Entregas para comercios y empresas</h2><p>Si necesitás enviar paquetes con frecuencia, contanos cuántos envíos tenés, en qué zonas y cada cuánto los hacés.</p></div>
 <button type="button" id="business">Consultar por entregas recurrentes</button>
-</div></div>
+</div>
 </section>
 </main>
 <footer><div class="wrap small">Rapidd Logística · Prototipo local <span id="attribution" hidden>· Direcciones y rutas por <a href="https://www.geoapify.com/">Geoapify</a> y <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a></span></div></footer>

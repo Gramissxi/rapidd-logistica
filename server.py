@@ -11,7 +11,7 @@ from urllib.request import urlopen
 
 API_KEY = os.environ.get("GEOAPIFY_API_KEY", "").strip()
 ROOT = Path(__file__).resolve().parent
-STATIC_FILES = {"/", "/index.html", "/config.js", "/app.js", "/styles.css"}
+STATIC_FILES = {"/", "/index.html", "/config.js", "/app.js"}
 DEMO_ADDRESSES = (
     {"label": "San Martín 500, Morón, Buenos Aires · Ejemplo", "lat": -34.65, "lon": -58.62},
     {"label": "San Martín 500, Pilar, Buenos Aires · Ejemplo", "lat": -34.46, "lon": -58.91},

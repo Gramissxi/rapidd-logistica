@@ -21,7 +21,7 @@ La clave queda del lado del servidor. Las consultas se envían a Geoapify. Confi
 - La tarifa usa los kilómetros por ruta cuando hay una clave configurada. Los precios y plazos siguen siendo de prueba y se editan en `config.js`.
 - Se mantiene la fecha de retiro opcional. Si una dirección no aparece o falla el cálculo de ruta, la consulta por WhatsApp incluye las direcciones ingresadas. Hasta configurar el número comercial, cada botón muestra una vista previa del mensaje.
 
-- La consulta para comercios y empresas aparece en una franja propia debajo del hero. El hero reúne el texto principal y el cotizador.
+- La consulta para comercios y empresas aparece en una franja propia debajo del hero. El hero centra el texto principal sobre el cotizador, con los campos en una fila en escritorio. Los estilos están integrados en `index.html`.
 
 ## Pendientes
 
