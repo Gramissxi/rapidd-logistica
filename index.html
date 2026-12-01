@@ -5,34 +5,22 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rapidd Logística | Entrega de paquetes</title>
 <meta name="description" content="Consultá por el retiro y la entrega de paquetes en Buenos Aires.">
-<style>
-:root{color-scheme:light;--ink:#102638;--paper:#f6f8f4;--blue:#12374b;--accent:#c8f269;--muted:#4b6069;--line:#d7e0dd}
-*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.5 system-ui,sans-serif}a{color:inherit}button,input,select{font:inherit}button,.button{cursor:pointer;border:0;border-radius:.65rem;padding:.75rem 1rem;font-weight:700;text-decoration:none;display:inline-block;background:var(--ink);color:white}button:hover,.button:hover{filter:brightness(1.15)}:focus-visible{outline:3px solid #267b92;outline-offset:3px}.wrap{width:min(1120px,calc(100% - 2rem));margin:auto}header{border-bottom:1px solid var(--line)}nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:76px}.brand{font-weight:900;font-size:1.45rem;text-decoration:none;letter-spacing:-.06em}.brand span{font-size:.85rem;letter-spacing:0;font-weight:600;margin-left:.25rem}.hero{background:var(--blue);color:#fff;padding:clamp(2.25rem,6vw,5rem) 0}.grid{display:grid;grid-template-columns:1fr 1.08fr;gap:clamp(1.5rem,5vw,5rem);align-items:start}h1,h2,h3,p{margin:0 0 .75rem}h1{font-size:clamp(2.8rem,6vw,5.1rem);line-height:.98;letter-spacing:-.065em;margin-top:1rem}h1 span{color:var(--accent)}h2{line-height:1.15;letter-spacing:-.035em;font-size:clamp(1.6rem,3vw,2.25rem)}.intro p{max-width:38ch;color:#dce9ed}.quote{background:white;color:var(--ink);padding:clamp(1rem,3vw,1.9rem);border-radius:1.15rem}.small{font-size:.9rem;color:var(--muted)}label{display:block;font-weight:700;margin:.85rem 0 .25rem}select,input,textarea{width:100%;padding:.65rem .75rem;border:1px solid #83979c;border-radius:.55rem;background:white;color:var(--ink)}form>button{margin-top:1rem;width:100%;background:var(--accent);color:var(--ink)}.result{margin-top:1.25rem;border-top:1px solid var(--line);padding-top:1rem}.option{display:grid;grid-template-columns:1fr auto;align-items:center;gap:.75rem;border:1px solid var(--line);border-radius:.7rem;padding:.8rem;margin:.65rem 0}.option h3,.option p{margin:0}.price{font-weight:850;font-size:1.35rem}.business{margin-top:2rem;padding-top:1.25rem;border-top:1px solid #ffffff40}.business h2{font-size:clamp(1.25rem,2.4vw,1.65rem)}.business button{background:transparent;border:1px solid #b9cbd2}.business button:hover{background:#ffffff14}.business button:focus-visible{outline-color:var(--accent)}footer{border-top:1px solid var(--line);padding:1rem 0}dialog{width:min(32rem,calc(100% - 2rem));border:0;border-radius:1rem;padding:1.25rem;color:var(--ink)}dialog::backdrop{background:#102638ad}dialog textarea{min-height:8rem;margin-bottom:1rem}[hidden]{display:none!important}@media(max-width:740px){.grid{grid-template-columns:1fr}}@media(max-width:390px){.option{grid-template-columns:1fr}}
-.address-field{position:relative}
-.suggestions{position:absolute;inset:calc(100% + .25rem) 0 auto;z-index:2;list-style:none;margin:0;padding:.25rem 0;max-height:16rem;overflow:auto;background:#fff;border:1px solid var(--line);border-radius:.65rem;box-shadow:0 8px 20px #10263825}
-.suggestions li+li{border-top:1px solid var(--line)}
-.suggestions button{display:block;width:100%;text-align:left;background:#fff;color:var(--ink);padding:.45rem .75rem;border-radius:0;font-size:.95rem;font-weight:600}
-.suggestions button:hover,.suggestions button:focus-visible{background:#eef4f3;filter:none}
-.suggestions button:focus-visible{outline-offset:-3px}
-.suggestion-area{display:block;color:var(--muted);font-size:.8rem;font-weight:400}
-.address-field+p{margin:.3rem 0 .75rem}
-</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
 <script defer src="config.js"></script>
 <script defer src="app.js"></script>
 </head>
 <body>
-<header><nav class="wrap" aria-label="Principal"><a class="brand" href="./">Rapidd <span>Logística</span></a><button type="button" id="contact">Contactanos</button></nav></header>
+<header><nav class="wrap" aria-label="Principal"><a class="brand" href="./"><span class="brand-logo" aria-hidden="true"></span><span class="brand-name">Rapidd <span>Logística</span></span></a><button type="button" id="contact">Contactanos</button></nav></header>
 <main>
 <section class="hero">
 <div class="wrap grid">
 <div class="intro">
-<p>Provincia de Buenos Aires y CABA · Cobertura de prueba</p>
+<p class="coverage">Provincia de Buenos Aires y CABA · Cobertura de prueba</p>
 <h1>Retiramos y entregamos <span>tu paquete.</span></h1>
 <p>Indicá dónde lo retiramos y adónde lo llevamos. Compará las opciones y solicitá tu envío.</p>
-<section class="business" aria-labelledby="business-title">
-<div><h2 id="business-title">Entregas para comercios y empresas</h2><p>Si necesitás enviar paquetes con frecuencia, contanos cuántos envíos tenés, en qué zonas y cada cuánto los hacés.</p></div>
-<button type="button" id="business">Consultar por entregas recurrentes</button>
-</section>
 </div>
 <section class="quote" aria-labelledby="quote-title">
 <h2 id="quote-title">Cotizá tu envío</h2>
@@ -68,7 +56,12 @@
 </section>
 </div>
 </section>
-
+<section class="business-band" aria-labelledby="business-title">
+<div class="wrap"><div class="business-card">
+<div><h2 id="business-title">Entregas para comercios y empresas</h2><p>Si necesitás enviar paquetes con frecuencia, contanos cuántos envíos tenés, en qué zonas y cada cuánto los hacés.</p></div>
+<button type="button" id="business">Consultar por entregas recurrentes</button>
+</div></div>
+</section>
 </main>
 <footer><div class="wrap small">Rapidd Logística · Prototipo local <span id="attribution" hidden>· Direcciones y rutas por <a href="https://www.geoapify.com/">Geoapify</a> y <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a></span></div></footer>
 <dialog id="preview" aria-labelledby="preview-title">
